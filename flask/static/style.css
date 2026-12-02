@@ -1,5 +1,25 @@
+:root {
+  --text-dark: #000;
+  --text-light: white;
+
+  --background-color: #fff;
+  --accent-colour: #3196cc;
+  --row-accent-colour: #f2f2f2;
+}
+
+:root.dark-mode {
+  --text-dark: white;
+  --text-light: black;
+
+  --background-color: #353535;
+  --accent-colour: #b6d5cc;
+  --row-accent-colour: #656565;
+}
+
 body {
     font-family: Arial, sans-serif;
+    color: var(--text-dark);
+    background-color: var(--background-color);
 }
 
 table {
@@ -9,9 +29,27 @@ table {
 th, td {
     padding: 5px;
 }
-tr:nth-child(even){background-color: #f2f2f2;}
+tr:nth-child(even){background-color: var(--row-accent-colour);}
 th {
     text-align: left;
-    background-color: #3196cc;
-    color: white;
+    background-color: var(--accent-colour);
+    color: var(--text-light);
+}
+
+input[type=button], input[type=submit], button[type="submit"] {
+    padding: 1px 6px;
+    border: 1px outset buttonborder;
+    border-radius: 3px;
+    color: var(--text-dark);
+    background-color: var(--row-accent-colour);
+    text-decoration: none;
+}
+
+a.button {
+    padding: 1px 6px;
+    border: 1px outset buttonborder;
+    border-radius: 3px;
+    color: var(--text-dark);
+    background-color: var(--row-accent-colour);
+    text-decoration: none;
 }
