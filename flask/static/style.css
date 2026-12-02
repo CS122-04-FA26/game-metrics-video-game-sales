@@ -35,3 +35,21 @@ th {
     background-color: var(--accent-colour);
     color: var(--text-light);
 }
+
+input[type=button], input[type=submit], button[type="submit"] {
+    padding: 1px 6px;
+    border: 1px outset buttonborder;
+    border-radius: 3px;
+    color: var(--text-dark);
+    background-color: var(--row-accent-colour);
+    text-decoration: none;
+}
+
+a.button {
+    padding: 1px 6px;
+    border: 1px outset buttonborder;
+    border-radius: 3px;
+    color: var(--text-dark);
+    background-color: var(--row-accent-colour);
+    text-decoration: none;
+}

@@ -20,7 +20,8 @@ def toggle_theme():
     else:
         session["theme"] = "dark"
 
-    return redirect(request.referrer or url_for("index"))
+    return redirect(request.args.get("current_page"))
+    #hardcoded to index: return redirect(request.referrer or url_for("index"))
 
 #------------------------- database -------------------------
 #may have to change db path depending on setup
@@ -69,7 +70,10 @@ def write_query(filter="None", sort="Rank", order="asc"):
             LIMIT 10'''
 
 #--------------------------- app ---------------------------
-previous_filter=""
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
 @app.route("/", methods=['GET', 'POST']) #GET required by default
 def index():
     sort = request.args.get("sort", "Name")
