@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Flask App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+
+    <table>
+      <thead>
+        <tr>
+          {% for col in columns %}
+            {% set next_order = 'desc' if (sort == col and order == 'asc') else 'asc' %}
+            <th>
+              <a href="{{ url_for('index', sort=col, order=next_order) }}">
+                {{ col }}
+                {% if sort == col %}{{ '▲' if order == 'asc' else '▼' }}{% endif %}
+              </a>
+            </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            {% for col in columns %}
+              <td>{{ row[col] }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+
+    <form action="{{ url_for('index', ) }}" method="post">
+      Column: <input type="text" name="columnName"><br>
+      Filter: <input type="text" name="filterText"><br>
+      Clear Filter: <input type="checkbox" name="clearFilter"><br>
+      <input type="submit" value="Submit">
+    </form>
+
+</body>
+</html>
