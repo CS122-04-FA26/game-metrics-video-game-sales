@@ -1,8 +1,26 @@
 import sqlite3
 from pathlib import Path
-from flask import Flask, render_template, request
+from flask import (
+    Flask,
+    redirect,
+    render_template,
+    session,
+    request,
+    url_for
+)
 
 app = Flask(__name__)
+app.secret_key = "your-secret-key"
+
+#------------------------- dark mode -------------------------
+@app.route("/toggle-theme", methods=["POST"])
+def toggle_theme():
+    if session.get("theme") == "dark":
+        session["theme"] = "light"
+    else:
+        session["theme"] = "dark"
+
+    return redirect(request.referrer or url_for("index"))
 
 #------------------------- database -------------------------
 #may have to change db path depending on setup

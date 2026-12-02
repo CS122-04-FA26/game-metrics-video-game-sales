@@ -1,10 +1,18 @@
 <!DOCTYPE html>
 <html>
+<html lang="en" class="{{ 'dark-mode' if session.get('theme') == 'dark' }}">
 <head>
     <title>My Flask App</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
 </head>
 <body>
+
+    <form action="{{ url_for('toggle_theme') }}" method="POST">
+        <button type="submit">
+            {{ '☼' if session.get('theme') == 'dark' else '⏾' }}
+        </button>
+    </form>
 
 
     <table>
