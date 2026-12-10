@@ -76,7 +76,7 @@ def about():
 
 @app.route("/", methods=['GET', 'POST']) #GET required by default
 def index():
-    sort = request.args.get("sort", "Name")
+    sort = request.args.get("sort", "Rank")
     order = request.args.get("order", "asc")
     filter = get_filter()
     query = query_db(write_query(filter=filter, sort=sort, order=order))
