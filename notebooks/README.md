@@ -1,1 +1,1 @@
-Analysed stuffs will be here
+To run notebooks, make sure the vgsales.csv file is in ./notebooks
